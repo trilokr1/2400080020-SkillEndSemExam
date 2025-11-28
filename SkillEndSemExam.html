@@ -1,0 +1,59 @@
+import Head from 'next/head'
+export default function DepartmentPage({ departments }) {
+  return (
+    <>
+      <Head>
+        <title>KLU - Departments</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </Head>
+      <main className="container">
+        <header className="hero">
+          <h1>Koneru Lakshmaiah University — Department Info</h1>
+          <p className="lead">Static site built with Next.js SSG.</p>
+        </header>
+        <section className="grid">
+          {departments.map((d) => (
+            <article className="card" key={d.id}>
+              <h2>{d.name}</h2>
+              <p className="desc">{d.description}</p>
+              <div className="faculty">
+                <h3>Faculty</h3>
+                {d.faculty.map((f, i) => (
+                  <div className="fac-row" key={i}>
+                    <div className="fac-left">
+                      <strong>{f.name}</strong>
+                      <div className="small">{f.designation}</div>
+                    </div>
+                    <div className="fac-right">
+                      <div className="small">Email: <a href={`mailto:${f.email}`}>{f.email}</a></div>
+                      <div className="small">Phone: {f.phone}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="contact">
+                <h4>Department Contact</h4>
+                <div className="small">Office: {d.contact.office}</div>
+                <div className="small">Phone: {d.contact.phone}</div>
+                <div className="small">Email: <a href={`mailto:${d.contact.email}`}>{d.contact.email}</a></div>
+              </div>
+            </article>
+          ))}
+        </section>
+        <footer className="foot">Generated at build time.</footer>
+      </main>
+      <style jsx>{`
+        :root {
+          --bg: #000;
+          --card: #111111;
+          --muted: #f9d923;
+          margin: 24px auto;
+          padding: 16px;
+          font-family: Inter, system-ui;
+        }
+        .hero { text-align: center; padding: 20px 12px; }
+        /* ...existing code... */
+      `}</style>
+    </>
+  )
+}
